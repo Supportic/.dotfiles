@@ -18,14 +18,14 @@ function volumeExists() {
 
 function main() {
   local programname=
-  programname=$(basename ${0})
+  programname=$(basename "${0}")
   local usage=
   usage="Usage: ${programname} [<IMPORT_DIRECTORY>=.volumes]"
 
   # check whether user had supplied -h or --help
   if [[ $@ == "--help" ||  $@ == "-h" ]]; then
     printf "This script imports all volumes.tar.gz files of a directory.\n"
-    printf "${usage}\n"
+    printf "%s\n" "${usage}"
     exit 0
   fi
 
@@ -43,10 +43,10 @@ function main() {
   for V in $tar_gz_files ; do
 
     local filepath=$(basename -- "$V")
-    local filename=$(echo $filepath | awk -F. '{ print $1 }')
+    local filename=$(echo "$filepath" | awk -F. '{ print $1 }')
 
     if volumeExists "${filename}"; then
-      printf "Volume ${filename} already exists.\n"
+      printf "Volume %s already exists.\n" "${filename}"
       continue
     fi
 
@@ -59,10 +59,11 @@ function main() {
 
   done
 
-  printf "$import_count/$file_count volumes imported.\nImport complete.\n"; exit 0
+  printf "%d/%d volumes imported.\nImport complete.\n" "$import_count" "$file_count"
+  exit 0
 }
 
 args="${@:-}"
 
-main ${args}
+main "${args}"
 
